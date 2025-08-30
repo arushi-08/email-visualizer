@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Thread Visualizer - Settings</title>
+  <style>
+    body {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f8f9fa;
+      color: #202124;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #4285f4, #34a853);
+      color: white;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    .header p {
+      margin: 8px 0 0 0;
+      opacity: 0.9;
+    }
+
+    .content {
+      padding: 24px;
+    }
+
+    .setting-group {
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e8eaed;
+    }
+
+    .setting-group:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .setting-group h3 {
+      margin: 0 0 16px 0;
+      font-size: 18px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .setting-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding: 12px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .setting-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .setting-label {
+      flex: 1;
+    }
+
+    .setting-label h4 {
+      margin: 0 0 4px 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .setting-label p {
+      margin: 0;
+      font-size: 12px;
+      color: #5f6368;
+      line-height: 1.4;
+    }
+
+    .setting-control {
+      margin-left: 16px;
+    }
+
+    .toggle {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #4285f4;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    select {
+      padding: 8px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      font-size: 14px;
+      background: white;
+      color: #202124;
+    }
+
+    .save-button {
+      background: #4285f4;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    .save-button:hover {
+      background: #1557b0;
+    }
+
+    .save-button:disabled {
+      background: #dadce0;
+      cursor: not-allowed;
+    }
+
+    .status {
+      text-align: center;
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .status.success {
+      background: #e6f4ea;
+      color: #137333;
+    }
+
+    .status.error {
+      background: #fce8e6;
+      color: #c5221f;
+    }
+
+    .reset-button {
+      background: none;
+      border: 1px solid #dadce0;
+      color: #5f6368;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 8px;
+    }
+
+    .reset-button:hover {
+      background: #f1f3f4;
+      border-color: #c4c7c5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Email Thread Visualizer</h1>
+      <p>Customize your visualization experience</p>
+    </div>
+
+    <div class="content">
+      <form id="settings-form">
+        <div class="setting-group">
+          <h3>General Settings</h3>
+          
+          <div class="setting-item">
+            <div class="setting-label">
+              <h4>Enable Extension</h4>
+              <p>Turn the extension on or off</p>
+            </div>
+            <div class="setting-control">
+              <label class="toggle">
+                <input type="checkbox" id="enabled" name="enabled">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-label">
+              <h4>Auto-detect Email Threads</h4>
+              <p>Automatically show visualization button on email threads</p>
+            </div>
+            <div class="setting-control">
+              <label class="toggle">
+                <input type="checkbox" id="autoDetect" name="autoDetect">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-label">
+              <h4>Notifications</h4>
+              <p>Show notifications when visualizations are created</p>
+            </div>
+            <div class="setting-control">
+              <label class="toggle">
+                <input type="checkbox" id="notifications" name="notifications">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Visualization Settings</h3>
+          
+          <div class="setting-item">
+            <div class="setting-label">
+              <h4>Theme</h4>
+              <p>Choose your preferred color scheme</p>
+            </div>
+            <div class="setting-control">
+              <select id="theme" name="theme">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="auto">Auto (follow system)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-label">
+              <h4>Default Diagram Type</h4>
+              <p>Choose the default visualization layout</p>
+            </div>
+            <div class="setting-control">
+              <select id="defaultDiagramType" name="defaultDiagramType">
+                <option value="flowchart">Flowchart</option>
+                <option value="timeline">Timeline</option>
+                <option value="mindmap">Mind Map</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Email Analysis</h3>
+          
+          <div class="setting-item">
+            <div class="setting-label">
+              <h4>Intent Detection Sensitivity</h4>
+              <p>How strict should the intent classification be?</p>
+            </div>
+            <div class="setting-control">
+              <select id="intentSensitivity" name="intentSensitivity">
+                <option value="high">High (more specific)</option>
+                <option value="medium">Medium (balanced)</option>
+                <option value="low">Low (more general)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-label">
+              <h4>Action Item Detection</h4>
+              <p>Automatically identify tasks and deadlines</p>
+            </div>
+            <div class="setting-control">
+              <label class="toggle">
+                <input type="checkbox" id="actionItemDetection" name="actionItemDetection">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="save-button" id="save-button">
+          Save Settings
+        </button>
+      </form>
+
+      <div id="status" class="status" style="display: none;"></div>
+
+      <div style="text-align: center; margin-top: 16px;">
+        <button type="button" class="reset-button" id="reset-button">
+          Reset to Defaults
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
+

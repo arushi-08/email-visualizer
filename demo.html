@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Thread Demo - Email Thread Visualizer</title>
+  <style>
+    body {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f9fa;
+    }
+
+    .header {
+      background: white;
+      border-bottom: 1px solid #e8eaed;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      background: #4285f4;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    .search-bar {
+      flex: 1;
+      max-width: 600px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #dadce0;
+      border-radius: 24px;
+      font-size: 14px;
+      background: #f1f3f4;
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: white;
+      border-color: #4285f4;
+    }
+
+    .main-content {
+      display: flex;
+      height: calc(100vh - 80px);
+    }
+
+    .sidebar {
+      width: 250px;
+      background: white;
+      border-right: 1px solid #e8eaed;
+      padding: 16px;
+    }
+
+    .sidebar-item {
+      padding: 12px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: background-color 0.2s;
+    }
+
+    .sidebar-item:hover {
+      background: #f1f3f4;
+    }
+
+    .sidebar-item.active {
+      background: #e8f0fe;
+      color: #1a73e8;
+    }
+
+    .email-content {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .email-thread {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .thread-header {
+      padding: 24px;
+      border-bottom: 1px solid #e8eaed;
+      background: #f8f9fa;
+    }
+
+    .thread-subject {
+      font-size: 20px;
+      font-weight: 500;
+      color: #202124;
+      margin: 0 0 8px 0;
+    }
+
+    .thread-meta {
+      color: #5f6368;
+      font-size: 14px;
+    }
+
+    .email-list {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .email-item {
+      padding: 20px 24px;
+      border-bottom: 1px solid #e8eaed;
+      transition: background-color 0.2s;
+    }
+
+    .email-item:hover {
+      background: #f8f9fa;
+    }
+
+    .email-item:last-child {
+      border-bottom: none;
+    }
+
+    .email-item.unread {
+      background: #e8f0fe;
+    }
+
+    .email-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .email-sender {
+      font-weight: 600;
+      color: #202124;
+    }
+
+    .email-time {
+      color: #5f6368;
+      font-size: 12px;
+    }
+
+    .email-snippet {
+      color: #202124;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .demo-notice {
+      background: #fff3e0;
+      border: 1px solid #ffb74d;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 24px;
+      color: #e65100;
+    }
+
+    .demo-notice h3 {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+    }
+
+    .demo-notice p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .demo-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .demo-btn {
+      padding: 8px 16px;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      background: white;
+      color: #5f6368;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .demo-btn:hover {
+      background: #f1f3f4;
+      border-color: #c4c7c5;
+    }
+
+    .demo-btn.primary {
+      background: #4285f4;
+      color: white;
+      border-color: #4285f4;
+    }
+
+    .demo-btn.primary:hover {
+      background: #1557b0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">G</div>
+    <div class="search-bar">
+      <input type="text" class="search-input" placeholder="Search in mail" value="Project Update Discussion">
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="sidebar">
+      <div class="sidebar-item active">Inbox</div>
+      <div class="sidebar-item">Sent</div>
+      <div class="sidebar-item">Drafts</div>
+      <div class="sidebar-item">Trash</div>
+    </div>
+
+    <div class="email-content">
+      <div class="demo-notice">
+        <h3>🧪 Demo Mode</h3>
+        <p>This is a simulated email thread for testing the Email Thread Visualizer extension. In a real Gmail interface, the extension would automatically detect this as an email thread and show the visualization button.</p>
+        <div class="demo-actions">
+          <button class="demo-btn primary" onclick="simulateExtension()">Simulate Extension</button>
+          <button class="demo-btn" onclick="toggleUnread()">Toggle Unread State</button>
+        </div>
+      </div>
+
+      <div class="email-thread">
+        <div class="thread-header">
+          <h1 class="thread-subject">Project Update Discussion</h1>
+          <div class="thread-meta">3 emails • 2 participants</div>
+        </div>
+
+        <ul class="email-list">
+          <li class="email-item unread" data-email-id="1">
+            <div class="email-header">
+              <div class="email-sender">Sarah Johnson</div>
+              <div class="email-time">Today, 2:30 PM</div>
+            </div>
+            <p class="email-snippet">Hi team, I wanted to provide an update on the Q4 project timeline. We're currently ahead of schedule on the frontend development, but we need to discuss the backend integration challenges we've encountered...</p>
+          </li>
+
+          <li class="email-item" data-email-id="2">
+            <div class="email-header">
+              <div class="email-sender">Mike Chen</div>
+              <div class="email-time">Today, 3:15 PM</div>
+            </div>
+            <p class="email-snippet">Thanks for the update, Sarah. I have some questions about the backend integration. Can you please clarify the specific challenges you mentioned? Also, do we need to adjust our deployment timeline?</p>
+          </li>
+
+          <li class="email-item" data-email-id="3">
+            <div class="email-header">
+              <div class="email-sender">Sarah Johnson</div>
+              <div class="email-time">Today, 4:00 PM</div>
+            </div>
+            <p class="email-snippet">Great questions, Mike. The main challenge is with the API authentication system. We're working on a solution and should have it resolved by Friday. Let's schedule a meeting to discuss the deployment timeline adjustments.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Demo functionality
+    function simulateExtension() {
+      // Create a floating button similar to what the extension would create
+      const button = document.createElement('div');
+      button.id = 'demo-visualizer-btn';
+      button.innerHTML = `
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 3H21V21H3V3ZM5 5V19H19V5H5ZM7 7H17V9H7V7ZM7 11H17V13H7V11ZM7 15H13V17H7V15Z" fill="currentColor"/>
+        </svg>
+        <span>Visualize Thread</span>
+      `;
+      
+      button.style.cssText = `
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #4285f4;
+        color: white;
+        padding: 12px 16px;
+        border-radius: 24px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Google Sans', Arial, sans-serif;
+        font-size: 14px;
+        transition: all 0.2s ease;
+      `;
+
+      button.addEventListener('click', showDemoVisualization);
+      document.body.appendChild(button);
+
+      // Show success message
+      alert('Extension simulation activated! Click the floating blue button to see the visualization.');
+    }
+
+    function toggleUnread() {
+      const emailItems = document.querySelectorAll('.email-item');
+      emailItems.forEach(item => {
+        item.classList.toggle('unread');
+      });
+    }
+
+    function showDemoVisualization() {
+      // Create a simple visualization panel
+      const panel = document.createElement('div');
+      panel.innerHTML = `
+        <div style="
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 80vw;
+          max-width: 600px;
+          height: 70vh;
+          background: white;
+          border-radius: 12px;
+          box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+          z-index: 10001;
+          padding: 24px;
+          overflow-y: auto;
+        ">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+            <h2 style="margin: 0; color: #202124;">Email Thread Visualization</h2>
+            <button onclick="this.parentElement.parentElement.remove()" style="
+              background: none;
+              border: none;
+              font-size: 24px;
+              cursor: pointer;
+              color: #5f6368;
+            ">×</button>
+          </div>
+          
+          <div style="margin-bottom: 24px;">
+            <h3 style="margin: 0 0 8px 0; color: #202124;">Project Update Discussion</h3>
+            <p style="margin: 0; color: #5f6368;">3 emails • 2 participants</p>
+          </div>
+          
+          <div style="
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            text-align: center;
+          ">
+            <div style="
+              background: white;
+              border: 2px solid #1a73e8;
+              border-radius: 8px;
+              padding: 16px;
+              margin-bottom: 16px;
+              display: inline-block;
+            ">
+              <div style="font-weight: 600; margin-bottom: 8px;">Sarah Johnson</div>
+              <div style="background: #fff3e0; color: #f57c00; padding: 4px 8px; border-radius: 12px; font-size: 12px; text-transform: uppercase;">Update</div>
+            </div>
+            <div style="font-size: 20px; color: #dadce0; margin: 8px 0;">↓</div>
+            <div style="
+              background: white;
+              border: 2px solid #34a853;
+              border-radius: 8px;
+              padding: 16px;
+              margin-bottom: 16px;
+              display: inline-block;
+            ">
+              <div style="font-weight: 600; margin-bottom: 8px;">Mike Chen</div>
+              <div style="background: #e3f2fd; color: #1976d2; padding: 4px 8px; border-radius: 12px; font-size: 12px; text-transform: uppercase;">Question</div>
+            </div>
+            <div style="font-size: 20px; color: #dadce0; margin: 8px 0;">↓</div>
+            <div style="
+              background: white;
+              border: 2px solid #ea4335;
+              border-radius: 8px;
+              padding: 16px;
+              display: inline-block;
+            ">
+              <div style="font-weight: 600; margin-bottom: 8px;">Sarah Johnson</div>
+              <div style="background: #e8f5e8; color: #388e3c; padding: 4px 8px; border-radius: 12px; font-size: 12px; text-transform: uppercase;">Response</div>
+            </div>
+          </div>
+          
+          <div style="
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 24px;
+          ">
+            <div>
+              <h4 style="margin: 0 0 16px 0; color: #202124;">Participants</h4>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <span style="background: #e8f0fe; color: #1a73e8; padding: 6px 12px; border-radius: 16px; font-size: 13px;">Sarah Johnson</span>
+                <span style="background: #e8f0fe; color: #1a73e8; padding: 6px 12px; border-radius: 16px; font-size: 13px;">Mike Chen</span>
+              </div>
+            </div>
+            <div>
+              <h4 style="margin: 0 0 16px 0; color: #202124;">Action Items</h4>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <span style="background: #fff3e0; color: #f57c00; padding: 4px 8px; border-radius: 12px; font-size: 11px;">Schedule meeting</span>
+                <span style="background: #fff3e0; color: #f57c00; padding: 4px 8px; border-radius: 12px; font-size: 11px;">Resolve API auth</span>
+                <span style="background: #fff3e0; color: #f57c00; padding: 4px 8px; border-radius: 12px; font-size: 11px;">Update timeline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      // Add backdrop
+      const backdrop = document.createElement('div');
+      backdrop.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0,0,0,0.5);
+        z-index: 10000;
+      `;
+      backdrop.addEventListener('click', () => {
+        backdrop.remove();
+        panel.remove();
+      });
+      
+      document.body.appendChild(backdrop);
+      document.body.appendChild(panel);
+    }
+  </script>
+</body>
+</html>
